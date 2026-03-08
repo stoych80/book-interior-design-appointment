@@ -1,0 +1,50 @@
+label {
+    cursor: pointer;
+}
+label.border.border-2 {
+    border-color: #089C49 !important;
+    color: #089C49;
+    display: inline-block;
+    border-radius: 32px;
+    text-align: center;
+}
+.row input[type="text"], .row input[type="email"], .row textarea {
+    border-color: #888888 !important;
+}
+.row input[type="text"].border-danger-subtle, .row input[type="email"].border-danger-subtle, .row textarea.border-danger-subtle {
+    border-color: #F53E24 !important;
+}
+button[type="button"].btn.btn-primary.btn-lg.active.border.border-2 {
+    background:none;
+    border-color: #089C49 !important;
+    color: #089C49;
+}
+.tooltip {
+    font-size:16px;
+    font-weight:600;
+}
+input[type="text"], input[type="email"] {
+    height:50px !important;
+}
+input[type="radio"], input[type="checkbox"] {
+    cursor:pointer;
+    height: 22px !important;
+    vertical-align: sub;
+    accent-color: #089C49;
+}
+button:disabled.add_another_url {
+    opacity: .25;
+}
+@media only screen and (max-width:767px) {
+    label.border.border-2 {
+        width:100%;
+    }
+}
+@media only screen and (min-width:768px) {
+    button[type="button"].btn.btn-primary.btn-lg.active.border.border-2 {
+        width:auto;
+    }
+    button[type="button"].btn.btn-primary.btn-lg.active#send-your-plans-but {
+        max-width:189px;
+    }
+}

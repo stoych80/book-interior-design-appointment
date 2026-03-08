@@ -1,0 +1,9 @@
+public_html/evidence/
+private/include/3rd_party_libs/microsoft-graph/vendor/
+private/include/3rd_party_libs/microsoft-graph/composer.lock
+private/include/3rd_party_libs/aws-sdk-php/vendor/
+private/include/3rd_party_libs/aws-sdk-php/composer.lock
+private/include/client/vendor/
+private/include/client/composer.lock
+private/include/config.site.inc
+private/include/config.local.inc

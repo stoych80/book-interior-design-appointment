@@ -1,0 +1,23 @@
+input[type="text"], input[type="email"] {
+    height:54px !important;
+}
+.row input[type="text"], .row input[type="email"], .row textarea {
+    border-color: #c3c3c3 !important;
+}
+.row input[type="text"].border-danger-subtle, .row input[type="email"].border-danger-subtle, .row textarea.border-danger-subtle {
+    border-color: #F53E24 !important;
+}
+div#ther-book-an-appointment-subtitle h1 {
+    font-size:20px;
+}
+div.ther-book-an-appointment-topnav .col-1 {
+    margin-top:auto;margin-bottom:auto;
+}
+@media (min-width: 576px) {
+    div#ther-book-an-appointment-subtitle h1 {
+        font-size:30px;
+    }
+    div.ther-book-an-appointment-topnav {
+        max-width:550px;margin-left: auto;margin-right: auto;
+    }
+}

@@ -1,0 +1,34 @@
+@font-face {
+   font-family: 'Work Sans';
+   src: url('/assets/fonts/work_sans/worksans-italic-variablefont_wght-webfont.woff2') format('woff2'),
+        url('/assets/fonts/work_sans/worksans-italic-variablefont_wght-webfont.woff') format('woff');
+   font-weight: normal;
+   font-style: italic;
+
+}
+@font-face {
+   font-family: 'Work Sans';
+   src: url('/assets/fonts/work_sans/worksans-variablefont_wght-webfont.woff2') format('woff2'),
+        url('/assets/fonts/work_sans/worksans-variablefont_wght-webfont.woff') format('woff');
+   font-style: normal;
+   font-weight: 200 300 400 500;
+}
+
+.hidden {
+   display: none;
+}
+
+.category-drop-down option {
+   display: none;
+}
+
+.category-drop-down option.active {
+   display: block;
+}
+
+.upload-spinner {
+   display: flex;
+   justify-content: center;
+   color: red;
+   padding:3.5rem;
+}

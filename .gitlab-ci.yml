@@ -1,0 +1,31 @@
+stages:
+- trigger_build_pipeline
+- trigger_deployment_pipeline
+- trigger_housekeeping_pipeline
+
+build:
+  stage: trigger_build_pipeline
+  trigger:
+    include: pipelines/build.yml
+    strategy: depend
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "uat"'
+
+deployment:
+  stage: trigger_deployment_pipeline
+  trigger:
+    include: pipelines/deployment.yml
+    strategy: depend
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "uat"'
+
+housekeeping:
+  stage: trigger_housekeeping_pipeline
+  trigger:
+    include: pipelines/housekeeping.yml
+    strategy: depend
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "uat"'

@@ -1,0 +1,164 @@
+.xdsoft_datetimepicker .xdsoft_timepicker.active, .xdsoft_datetimepicker .xdsoft_timepicker.active .xdsoft_prev, .xdsoft_datetimepicker .xdsoft_timepicker.active .xdsoft_next, #maincontent .row .col-12 .btn.btn-primary.btn-lg.active, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_other_month > div:first-child, .xdsoft_datetimepicker .xdsoft_label > i {
+    display:none;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_other_month, .xdsoft_datetimepicker .xdsoft_label {
+    pointer-events: none;
+}
+.xdsoft_datetimepicker .xdsoft_label {
+    width: auto;font-size: 24px;padding-bottom: 0;margin-top: 2px;
+}
+/* the datetimepicker */
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date {
+    cursor: default;position: relative;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_disabled > div:first-child:not(.ther-xdsoft_date-innerwrap) {
+    position: absolute;transform: translate(-50%,-50%);left: 50%;top: 53%;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date>div {
+    padding-right:0px;
+}
+.xdsoft_datetimepicker .xdsoft_calendar th, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date>div:first-child, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div {
+    font-size:22px;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date>div.ther-xdsoft_date-innerwrap>div:first-child {
+    transform: translate(-50%,-50%);left: 50%;top: 54%;
+}
+.ther-browser-Chrome .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_disabled > div:first-child:not(.ther-xdsoft_date-innerwrap), .ther-browser-Chrome .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date>div.ther-xdsoft_date-innerwrap>div:first-child {
+    top:50%;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_today > div:first-child {
+    font-size:24px;font-weight:600;color: #333;
+}
+.xdsoft_datetimepicker .xdsoft_calendar th, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date {
+    background:none;border: none;text-align:center;color:#333;
+}
+.xdsoft_datetimepicker .xdsoft_calendar table tr {
+    border: none;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date:hover {
+    background: none !important;color:#333 !important;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date > div.ther-xdsoft_date-innerwrap:hover, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div:hover {
+    background: #333 !important;color:#FFF !important;cursor: pointer;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_default, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_current, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current {
+    box-shadow: none;font-weight:400;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_default > div.ther-xdsoft_date-innerwrap, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_current > div.ther-xdsoft_date-innerwrap, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current {
+    background: #333;color:#FFF;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_disabled, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_disabled > div.ther-xdsoft_date-innerwrap, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_disabled > div.ther-xdsoft_date-innerwrap:hover, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_disabled {
+    cursor: default;background:none !important;border:none;color:#333 !important;
+}
+.xdsoft_datetimepicker.xdsoft_inline {
+    border: none;width: 100%;padding-right:0px;padding-bottom:0px;
+}
+.xdsoft_datetimepicker .xdsoft_datepicker.active, .xdsoft_datetimepicker .xdsoft_timepicker.active{
+    width:100%;margin-left:0px;
+}
+
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box {
+    height: auto;border:none;pointer-events: none;
+}
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box>div {
+    padding-top:15px;
+    padding-left:15px;
+    padding-right:15px;
+    text-align: left;
+}
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div {
+    width: 145px;border: solid 1px #333;border-radius:10px;
+    padding-top:18px;
+    height:60px;
+    background:none;
+    display: inline-block;
+    margin-right:10px;
+    margin-bottom:10px;
+    pointer-events: auto;
+}
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div:first-child {
+    border-top-width:1px;
+}
+.xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_disabled {
+    border:none;
+}
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date > div.ther-xdsoft_date-innerwrap {
+    border: solid 1px #888888;border-radius:10px;
+    max-width: 86%;
+    margin-left: auto;
+    margin-right: auto;
+    height: inherit;
+}
+.xdsoft_datetimepicker .xdsoft_datepicker.active .xdsoft_calendar {
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-top:50px;
+}
+.xdsoft_datetimepicker .xdsoft_datepicker.active .xdsoft_calendar, .xdsoft_datetimepicker .xdsoft_timepicker.active {
+    box-shadow: 6px 20px 50px -15px rgba(10,0,0,0.2);
+}
+.xdsoft_datetimepicker .xdsoft_datepicker.active, .xdsoft_datetimepicker .xdsoft_datepicker.active .xdsoft_calendar, .xdsoft_datetimepicker .xdsoft_timepicker.active, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box {
+    border-radius:12px;
+}
+@media only screen and (max-width:767px) {
+    .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div {
+        width:29.33333%;margin-right:4%;
+    }
+}
+@media only screen and (max-width:575px) {
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date:has(div.ther-xdsoft_date-innerwrap) {
+        padding-top:4px;
+        padding-bottom:4px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar th {
+        height:35px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date {
+        height:50px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_today > div:first-child {
+        font-size:20px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar th, .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date>div:first-child, .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div {
+        font-size:14px;
+    }
+    .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div {
+        padding-top: 8px;
+        height: 44px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date.xdsoft_disabled > div:first-child:not(.ther-xdsoft_date-innerwrap), .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date>div.ther-xdsoft_date-innerwrap>div:first-child {
+        top:50%;
+    }
+    .xdsoft_datetimepicker .xdsoft_label {
+        font-size:18px;
+    }
+}
+@media only screen and (max-width:470px) {
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date {
+        height:40px;
+    }
+}
+@media only screen and (max-width:380px) {
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date {
+        height:35px;
+    }
+}
+@media only screen and (min-width:576px) {
+    #maincontent .row .col-12 .btn.btn-primary.btn-lg.active {
+        max-width:220px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar th {
+        height:70px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date {
+        height:60px;
+    }
+    .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_date:has(div.ther-xdsoft_date-innerwrap) {
+        padding-top:8px;
+        padding-bottom:8px;
+    }
+    .ther-browser-Chrome .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div {
+        padding-top:15px;
+    }
+}

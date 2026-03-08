@@ -1,0 +1,29 @@
+input {
+    margin-bottom: 4px;
+}
+label {
+    cursor:pointer;
+}
+label:has(> input[type="radio"]) {
+    border-color: #c3c3c3 !important;
+}
+label:has(> input[type="radio"]:checked), label:has(> input[type="radio"]):hover {
+    background-color: #333;color:#FFF;border-color: #333 !important;
+}
+input[type="radio"], input[type="checkbox"] {
+    cursor:pointer;
+    height: 22px !important;
+    vertical-align: sub;
+    accent-color: #089C49;
+}
+#address_lookup-resp ul {
+    list-style:none;
+    padding:0;
+    margin-top:6px;
+}
+#address_lookup-resp ul li {
+    margin:0;padding-top:8px;padding-bottom:8px;padding-left:12px;cursor:pointer;
+}
+#address_lookup-resp ul li:hover {
+    background-color: #888;color:#FFF;
+}

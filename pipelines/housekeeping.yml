@@ -1,0 +1,40 @@
+stages:
+- purge_cache
+- merge
+
+purge_cache:
+  stage: purge_cache
+  script:
+    - >
+      curl --request POST \
+        --url https://api.cloudflare.com/client/v4/zones/***/purge_cache \
+        --header 'Content-Type: application/json' \
+        --header 'Authorization: Bearer NFdBQltXrB795poNN5dKcakt2bIdITR5z4pReA-L' \
+        --data '{
+        "hosts": [
+          "uatkitchens.mysite.co.uk",
+          "u1kitchens.mysite.co.uk",
+          "u2kitchens.mysite.co.uk",
+          "u3kitchens.mysite.co.uk",
+          "u4kitchens.mysite.co.uk",
+          "u5kitchens.mysite.co.uk"
+        ]
+      }'
+
+merge_changes:
+  stage: merge
+  script:
+    - git config --global user.email "myself@mysite.co.uk"
+    - git config --global user.name "Myself"
+    - git remote set-url origin https://example.com/my-repo.git
+    - git fetch --all
+    - git checkout main
+    - git pull origin main
+    - |
+      for branch in uat; do
+        git checkout $branch
+        git merge --no-ff main -m "Merging changes from main to $branch"
+        git push origin $branch
+      done
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

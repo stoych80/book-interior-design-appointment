@@ -1,0 +1,98 @@
+stages:
+  - build_site
+  - package_site
+
+build_site_uat:
+  stage: build_site
+  image: php:7.3-fpm
+  services:
+    - name: docker:dind
+  before_script:
+    - apt-get update && apt-get install -y libcurl4-openssl-dev libxml2-dev libzip-dev unzip curl bash libxml2-dev
+    - curl -sL https://deb.nodesource.com/setup_18.x | bash -
+    - apt-get install -y nodejs
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - docker-php-ext-configure zip --with-libzip
+    - docker-php-ext-install zip soap dom curl xml pdo pdo_mysql
+    - curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.deb.sh' | bash
+    - apt-get install -y symfony-cli
+    - echo "Checking PHP version..." && php -v
+    - echo "Checking Composer version..." && composer --version
+  script:
+    - cd private/include/3rd_party_libs/microsoft-graph/
+    #- npm ci
+    #- npm run bundle-and-build    
+    - composer install    
+    #- ./vendor/bin/phpunit tests  # Run the tests
+    - ls -lah #debugging, lets see what is in the directory
+    - cd ../aws-sdk-php/
+    - composer install
+    - ls -lah #debugging, lets see what is in the directory
+    - cd ../../client
+    - composer install
+    - ls -lah #debugging, lets see what is in the directory
+  artifacts:
+    paths:      
+      - private/include/3rd_party_libs/microsoft-graph/vendor/
+      - private/include/3rd_party_libs/aws-sdk-php/vendor/
+      - private/include/client/vendor/
+    expire_in: 60 mins
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "uat"'
+    - if: '$CI_COMMIT_BRANCH == "uat"'
+   
+build_site_production:
+  stage: build_site
+  image: php:7.3-fpm
+  services:
+    - name: docker:dind
+  before_script:
+    - apt-get update && apt-get install -y libcurl4-openssl-dev libxml2-dev libzip-dev unzip curl bash libxml2-dev
+    - curl -sL https://deb.nodesource.com/setup_18.x | bash -
+    - apt-get install -y nodejs
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - docker-php-ext-configure zip --with-libzip
+    - docker-php-ext-install zip soap dom curl xml pdo pdo_mysql
+    - curl -1sLf 'https://dl.cloudsmith.io/public/symfony/stable/setup.deb.sh' | bash
+    - apt-get install -y symfony-cli
+    - echo "Checking PHP version..." && php -v
+    - echo "Checking Composer version..." && composer --version
+  script:
+    - cd private/include/3rd_party_libs/microsoft-graph/
+    #- npm ci
+    #- npm run bundle-and-build    
+    - composer install    
+    #- ./vendor/bin/phpunit tests  # Run the tests
+    - ls -lah #debugging, lets see what is in the directory
+    - cd ../aws-sdk-php/
+    - composer install
+    - ls -lah #debugging, lets see what is in the directory
+    - cd ../../client
+    - composer install
+    - ls -lah #debugging, lets see what is in the directory
+  artifacts:
+    paths:      
+      - private/include/3rd_party_libs/microsoft-graph/vendor/
+      - private/include/3rd_party_libs/aws-sdk-php/vendor/
+      - private/include/client/vendor/
+    expire_in: 60 mins
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+package_site:
+  stage: package_site
+  image: alpine:latest
+  before_script:
+    - apk update && apk add git # Install Git to perform the change detection    
+  script:    
+    - ls -lah # debugging, lets see what is in the directory
+    - tar --exclude='.git' --exclude='node_modules' -czf package.tar.gz . # Packages everything except the .git directory
+    - apk update && apk add curl # Install curl    
+    - export MY_JOB_ID=$CI_JOB_ID
+    - "curl --request DELETE --header 'PRIVATE-TOKEN: ***' 'https://example.com/MY_JOB_ID'"
+    - "curl --request POST --header 'PRIVATE-TOKEN: ***' --data \"key=MY_JOB_ID\" --data \"value=$MY_JOB_ID\" 'https://example.com'"    
+  artifacts:
+    paths:
+      - package.tar.gz
+    expire_in: 1 week

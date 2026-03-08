@@ -1,0 +1,47 @@
+label {
+    cursor:pointer;
+}
+label:has(> input[type="radio"]) {
+    border-color: #c3c3c3 !important;
+}
+label:has(> input[type="radio"]:checked) > svg, label:has(> input[type="radio"]):hover > svg {
+    display:none;
+}
+label:has(> input[type="radio"]:checked) > svg + svg, label:has(> input[type="radio"]):hover > svg + svg {
+    display:inline-block !important;
+}
+label:has(> input[type="radio"]:checked), label:has(> input[type="radio"]):hover {
+    background-color: #333;color:#FFF;border-color: #333 !important;
+}
+div#ther_all_stores_list_view_controllers div.col-6 {
+    height:44px;
+}
+div#ther_all_stores_list_view_controllers div.col-6 label {
+    padding-top:8px;
+}
+button:disabled#ther-load-more-stores-button {
+    opacity: .35;
+}
+#page-titlee {
+    font-size: 24px;
+}
+@media only screen and (min-width: 576px) {
+    #page-titlee {
+        font-size: 32px;
+    }
+    div#ther_all_stores_list_view_controllers div.col-6 {
+        height:54px;
+    }
+    div#ther_all_stores_list_view_controllers div.col-6 label {
+        padding-top:11px;
+    }
+    .container .row .col-12 .col-sm-6 .btn.btn-primary {
+        max-width:200px;
+    }
+}
+input[type="text"], input[type="email"] {
+    height:54px !important;
+}
+.row input[type="text"], .row input[type="email"], .row textarea {
+    border-color: #c3c3c3 !important;
+}
